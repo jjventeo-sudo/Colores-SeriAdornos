@@ -5819,6 +5819,143 @@ dialog.dlg-tiempos-ed .hoja{width:min(640px,calc(100vw - 24px))}
 @media (min-width:861px){
   body[data-seccion="tiempos"] .lista > .fila-tiempo{height:max-content; min-height:0}
 }
+/* ═══ Cliente, modelo y pedidos del sello (30 nov) ═══════════════════════ */
+
+/* ── Las dos tarjetas de la ficha ── */
+.p-ids{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:14px 0 4px}
+.p-id{
+  position:relative; min-width:0; padding:14px 16px 13px; border-radius:var(--r-l);
+  background:linear-gradient(180deg,var(--panel-luz),var(--panel)); border:1px solid var(--linea);
+  box-shadow:inset 0 1px 0 var(--canto), var(--sombra-1);
+  animation:p-sube .45s var(--salida) both;
+}
+.p-id.p-mod{animation-delay:.05s}
+.p-id .g-ceja{display:flex; align-items:center; gap:8px}
+.p-id .g-ceja svg{width:15px; height:15px; opacity:.8; flex:0 0 auto}
+.p-id-nom{margin-top:7px; font-size:18px; font-weight:700; letter-spacing:-.015em; line-height:1.18; overflow-wrap:anywhere}
+.p-id-num{
+  display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:4px 11px; border-radius:999px; max-width:100%;
+  font-family:var(--mono); font-size:12px; letter-spacing:.05em; color:var(--texto-2);
+  background:var(--panel-2); border:1px solid var(--linea); overflow-wrap:anywhere;
+}
+.p-id-num b{color:var(--texto); font-weight:600}
+.p-id-vacio{margin-top:7px; font-size:14px; color:var(--texto-3)}
+@keyframes p-sube{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+
+/* ── El registro de pedidos ── */
+.p-bloque{
+  margin:14px 0 4px; padding:16px 14px 14px; border-radius:var(--r-xl); min-width:0;
+  background:linear-gradient(180deg,var(--panel-luz),var(--panel)); border:1px solid var(--linea);
+  box-shadow:inset 0 1px 0 var(--canto), var(--sombra-1);
+  animation:p-sube .5s var(--salida) .08s both;
+}
+.p-cab{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; padding:0 4px}
+.p-cab h3{margin:2px 0 0; font-size:22px; font-weight:750; letter-spacing:-.025em}
+.p-add{flex:0 0 auto; min-height:44px; padding:0 18px 0 14px}
+.p-add svg{width:17px; height:17px}
+.p-res{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:14px 0 4px}
+.p-res > div{padding:10px 12px 9px; border-radius:var(--r-m); background:var(--panel-2); border:1px solid var(--linea); min-width:0}
+.p-res .g-ceja{font-size:9.5px; letter-spacing:.12em; white-space:nowrap}
+.p-res b{display:block; margin-top:3px; font:600 22px/1.1 var(--mono); letter-spacing:-.02em; font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis}
+.p-res b.vivo{color:var(--marca-2)}
+.p-vacio{margin:14px 4px 6px; padding:0; font-size:14.5px; line-height:1.45; color:var(--texto-3)}
+.p-vacio b{color:var(--texto)}
+
+/* la línea del tiempo */
+.p-linea{position:relative; display:grid; gap:10px; margin-top:12px; padding-left:20px}
+.p-linea::before{content:""; position:absolute; left:5px; top:16px; bottom:16px; width:2px; border-radius:2px; background:var(--linea-fuerte)}
+.p-pe{
+  --pc:var(--texto-3);
+  position:relative; min-width:0; padding:13px 14px 12px; border-radius:var(--r-l); text-align:left;
+  background:var(--panel-2); border:1px solid var(--linea); box-shadow:inset 0 1px 0 var(--canto);
+  animation:p-sube .45s var(--salida) both; animation-delay:calc(var(--i,0) * 60ms + .12s);
+  transition:border-color .2s var(--salida), transform .15s var(--salida);
+}
+.p-pe[data-p-edit]{cursor:pointer}
+.p-pe[data-p-edit]:hover{border-color:var(--linea-fuerte)}
+.p-pe[data-p-edit]:active{transform:scale(.99)}
+.p-pe:focus-visible{outline:2px solid var(--texto); outline-offset:2px}
+.p-pe.curso{--pc:var(--marca-2); border-color:color-mix(in srgb,var(--pc) 38%,transparent)}
+.p-pe.fin{--pc:var(--verde)}
+.p-pe::before{
+  content:""; position:absolute; left:-19px; top:19px; width:12px; height:12px; border-radius:50%;
+  background:var(--fondo); border:2px solid var(--pc);
+}
+.p-pe.curso::before{background:var(--pc); box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 20%,transparent); animation:p-late 2s ease-in-out infinite}
+.p-pe.fin::before{background:var(--pc)}
+@keyframes p-late{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--pc) 0%,transparent)}}
+.p-pe-fila{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.p-cant{font:600 24px/1.1 var(--mono); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.p-cant small{margin-left:6px; font:500 12.5px var(--mono); letter-spacing:0; color:var(--texto-2)}
+.p-estado{flex:0 0 auto; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:650; color:var(--pc); background:color-mix(in srgb,var(--pc) 15%,transparent)}
+.p-fechas{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:11px}
+.p-fechas .g-ceja{font-size:9.5px; letter-spacing:.12em}
+.p-fechas b{display:block; margin-top:2px; font-size:15px; font-weight:620}
+.p-fechas b.flojo{color:var(--texto-3); font-weight:500}
+.p-pie{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:11px; padding-top:10px; border-top:1px solid var(--linea)}
+.p-dur{font:500 12px var(--mono); letter-spacing:.03em; color:var(--texto-2)}
+.p-dur b{color:var(--texto); font-weight:600}
+.p-mini{
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px; border-radius:999px;
+  font:inherit; font-size:13px; font-weight:620; color:var(--texto); background:var(--panel); border:1px solid var(--linea-fuerte);
+  cursor:pointer; transition:transform .15s var(--salida), border-color .2s var(--salida);
+}
+.p-mini svg{width:14px; height:14px}
+.p-mini.ok{color:var(--verde); border-color:color-mix(in srgb,var(--verde) 45%,transparent)}
+.p-mini:active{transform:scale(.95)}
+.p-mini:focus-visible{outline:2px solid var(--texto); outline-offset:2px}
+
+/* ── La pastilla de estado (archivador) y las líneas de la tarjeta ── */
+.p-pill{
+  display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:3px 9px; border-radius:999px;
+  font-size:11px; font-weight:600; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  color:var(--texto-2); background:color-mix(in srgb,var(--texto) 7%,transparent);
+}
+.p-pill svg{width:12px; height:12px; flex:0 0 auto}
+.p-pill i{width:7px; height:7px; flex:0 0 auto; border-radius:50%; background:var(--marca-2); animation:p-late 2s ease-in-out infinite; --pc:var(--marca-2)}
+.p-pill.curso{color:var(--marca-2); background:color-mix(in srgb,var(--marca-2) 15%,transparent)}
+.p-pill.fin{color:var(--verde); background:color-mix(in srgb,var(--verde) 14%,transparent)}
+.arch-cli{padding:2px 4px 0; font-size:12px; line-height:1.25; color:var(--texto-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.arch-cli-n{font-weight:620; color:var(--texto)}
+.arch-mod{padding:2px 4px 0; font:500 10.5px/1.3 var(--mono); letter-spacing:.05em; color:var(--texto-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.arch-ped{padding:6px 4px 0; min-width:0}
+@media (min-width:861px){
+  body[data-seccion="gramos"] .arch-t .arch-foto{grid-row:1 / span 8}
+  body[data-seccion="gramos"] .arch-t .arch-cli, body[data-seccion="gramos"] .arch-t .arch-mod, body[data-seccion="gramos"] .arch-t .arch-ped{padding-left:0}
+}
+.arch-cliente .g-proc-n{margin-left:6px; font:500 12px var(--mono); color:var(--texto-3)}
+
+/* ── El editor: cliente y modelo ── */
+.p-ed{display:grid; gap:0}
+.p-ed-cab{display:block; margin:20px 2px 10px}
+.p-sugs{margin:-4px 0 10px; border-radius:var(--r-m); overflow:hidden; background:var(--panel-2); border:1px solid var(--linea-fuerte); box-shadow:var(--sombra-2)}
+.p-sug{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; padding:12px 14px; text-align:left; font:inherit; font-size:15px; color:var(--texto); border-bottom:1px solid var(--linea); cursor:pointer}
+.p-sug:last-child{border-bottom:0}
+.p-sug:hover{background:var(--tinta-suave)}
+.p-sug small{font:500 11.5px var(--mono); letter-spacing:.08em; color:var(--texto-3); white-space:nowrap}
+
+/* ── La ventana del pedido ── */
+.dlg-pedido .campo{display:block; margin-top:12px}
+.dlg-pedido .campo > span{display:block; margin:0 2px 6px}
+.pd-cant{display:grid; grid-template-columns:52px minmax(0,1fr) 52px; gap:8px}
+.pd-cant .btn-icono{height:52px; width:52px; font-size:24px; line-height:1}
+.pd-cant input{height:52px; min-width:0; text-align:center; font:600 24px var(--mono); font-variant-numeric:tabular-nums}
+.pd-atajos{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.pd-atajos .chip{min-height:34px; padding:0 13px; font-size:13px}
+.pd-dos{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px}
+.pd-dos input{min-width:0; width:100%}
+.pd-dos input:disabled{opacity:.45}
+.pd-curso{margin-top:12px}
+.pd-dur{min-height:20px; margin:10px 2px 0; font-size:13.5px; color:var(--texto-2)}
+.pd-dur b{color:var(--texto)}
+.pd-dur .mal{color:var(--rojo)}
+.pd-prev{display:flex; gap:11px; align-items:flex-start; margin-top:12px; padding:12px 14px; border-radius:var(--r-m); font-size:13.5px; line-height:1.4; color:var(--texto-2); background:color-mix(in srgb,var(--verde) 9%,transparent); border:1px solid color-mix(in srgb,var(--verde) 26%,transparent)}
+.pd-prev[hidden]{display:none}
+.pd-prev svg{width:20px; height:20px; flex:0 0 auto; margin-top:1px; color:var(--verde)}
+.pd-prev b{color:var(--texto); font-weight:620}
+.dlg-pedido .pd-borrar{margin-right:auto}
+@media (max-width:420px){ .p-cant{font-size:22px} .p-res b{font-size:20px} }
+@media (prefers-reduced-motion:reduce){ .p-id,.p-bloque,.p-pe,.p-pe::before,.p-pill i{animation:none} }
 /* ═══ PASAR DE UN SELLO A OTRO: contador, puntitos y animaciones (20 nov) ═══ */
 .g-tira{display:flex; align-items:center; gap:10px; margin:0 0 12px}
 .g-tira-b{
@@ -13830,7 +13967,7 @@ function pantallaDatos(volver){
     <p class="op-p num">${nFormulas(DATOS.formulas.length)} · ${DATOS.materias_primas.length} materias primas ·
       ${DATOS.grupos_equivalencia.length} grupos de equivalencia${
       HAY_SELLOS ? ` · ${DATOS.sellos.length} sello${DATOS.sellos.length===1?'':'s'}` : ''}</p>
-    <p class="op-p flojo">Versión <b class="num">4c750f0f</b>. Si acabas de subir una nueva y aquí
+    <p class="op-p flojo">Versión <b class="num">3c8293c5</b>. Si acabas de subir una nueva y aquí
       sigue el número de antes, cierra la app y vuelve a abrirla.</p>
     <div class="op-botones">
       <button class="btn" id="op-calibracion">Cómo se calculan los colores</button>
@@ -17874,7 +18011,7 @@ function gFiltrar(txt){
   const ps = t.split(' ');
   return DATOS.gramos.filter(g => {
     const vs = gVars(g);
-    const hay = norm([g.nombre, gTipoNombre(g), gFaseNotaTexto(g), gMoldeNum(g), gMoldeNum(g) ? 'molde' : '',
+    const hay = norm([g.nombre, gTipoNombre(g), gFaseNotaTexto(g), pIdentTexto(g), gMoldeNum(g), gMoldeNum(g) ? 'molde' : '',
       ...(vs.length > 1 ? vs.map(gNomVar) : []),
       ...vs.flatMap(v => (v.colores || []).map(gNombreColor))].join(' '));
     return ps.every(p => hay.includes(p));
@@ -18021,7 +18158,9 @@ function pintarFichaGramo(){
       <div class="g-cli">${gMoldeTxt(g) ? esc(gMoldeTxt(g)) : '<span class="flojo">Sin número de molde</span>'}${gPorMolde(g) > 1 ? ` · <b class="g-cli-u">${gPorMolde(g)} unidades por molde</b>` : ''}</div>
     </div>
     ${gFaseNotaFichaHtml(g._v)}
+    ${pIdentidadHtml(raw)}
     ${tBotonSelloHtml(raw.id)}
+    ${pPedidosHtml(raw)}
     <div class="g-tarj">
       <div class="g-cabsec"><span>Colores${vs.length > 1 ? ` de «${esc(gNomVar(g._v, vs.indexOf(g._v)))}»` : ''}</span></div>
       ${sinColores
@@ -18318,7 +18457,7 @@ function juntarGramos(base){
     }
     // El margen de seguridad: se queda el MÁS ALTO de los sellos juntados (mejor que falte pintura que sobre margen).
     const margenes = [base, ...otros.filter(o => marcados.has(o.id))].map(x => x.margen != null ? x.margen : G_MARGEN_POR_DEFECTO);
-    const r = {...base, variantes: vars, colores: vars[0].colores, margen: Math.max(...margenes)};
+    const r = {...base, variantes: vars, colores: vars[0].colores, margen: Math.max(...margenes), ...pMezcla(base, otros.filter(o => marcados.has(o.id)))};
     const antes = gCopia(base);
     const unidos = otros.filter(o => marcados.has(o.id)).map(gCopia);
     cerrarDlgYLuego(() => {
@@ -18382,6 +18521,7 @@ function editarGramo(base, duplicar, modo){
   g.molde = String(g.molde || '');
   g.cliente = g.cliente || '';     // de antes: ya no se enseña, pero se conserva sin tocar
   g.tipo = gTipoDe(g);
+  if(duplicar) delete g.pedidos;     // «otro a partir de este»: sin los pedidos del original
 
   /* ¿Algo a medias? Se recupera sin preguntar —como un editor de texto—
      pero SE DICE y hay botón para tirarlo. Recuperar callado sería peor que
@@ -18456,6 +18596,7 @@ function editarGramo(base, duplicar, modo){
         <input id="g-e-molde" value="${esc(g.molde)}" autocomplete="off" inputmode="text" maxlength="24" placeholder="Por ejemplo: 235"></label>
       <label class="campo"><span>Nombre del sello</span>
         <input id="g-e-nombre" value="${esc(g.nombre)}" autocomplete="off" maxlength="80" placeholder="Por ejemplo: LLV. ELROW"></label>
+      ${pEditorHtml(g)}
       ${gUnidadesEditorHtml(g)}
       ${pillsEd}
       ${gFaseNotaEditorHtml(cur())}
@@ -18497,6 +18638,7 @@ function editarGramo(base, duplicar, modo){
     gTipoEditorEnlazar($dc, v => { g.tipo = v; apuntarBorrador(); });
     gFaseNotaEditorEnlazar($dc, cur, apuntarBorrador);
     gUnidadesEditorEnlazar($dc, g, apuntarBorrador);
+    pEditorEnlazar($dc, g, apuntarBorrador);
     document.getElementById('g-e-molde').addEventListener('input', e => { g.molde = e.target.value; });
     for(const b of $dc.querySelectorAll('[data-quitar]'))
       b.onclick = () => { cur().colores.splice(+b.dataset.quitar, 1); apuntarBorrador(); pintar(); };
@@ -18575,6 +18717,7 @@ function editarGramo(base, duplicar, modo){
     const sencillo = vars.length === 1 && vars[0].id === G_V0 && !vars[0].foto && !vars[0].fase && !vars[0].proceso && !vars[0].nota;
     const r = {
       id: g.id, nombre, tipo: gTipoDe(g), molde: g.molde.trim(), cliente: (g.cliente || '').trim(),
+      ...pExtra(g),
       colores: vars[0].colores,     // copia de la primera: para una app sin actualizar
       ...(sencillo ? {} : {variantes: vars}),
       ...(gPorMolde(g) > 1 ? {porMolde: gPorMolde(g)} : {}),
@@ -19790,6 +19933,7 @@ function gTarjeta(g){
 </div>` +
     `<b>${resaltar(g.nombre, $q.value)}</b>` +
     `<div class="arch-fila"><span class="arch-sub">${esc(gMoldeTxt(g) || 'Sin molde')}</span>${gNotaIcono(g)}</div>` +
+    pTarjetaLineas(g) +
     `<div class="arch-pastillas">${cols.slice(0, 6).map(r => gGota(gHex(r), 20)).join('')}${
       cols.length > 6 ? `<span>+${cols.length - 6}</span>` : ''}${
       cols.length ? '' : '<em class="falta">sin colores</em>'}</div>`;
@@ -19818,6 +19962,7 @@ function pintarArchivador(){
   if(DATOS.gramos.length && gTipos().length > 1) frag.appendChild(gBarraTipos());
   gPonerBotonTipos();
   { const fp = gBarraProceso(); if(fp) frag.appendChild(fp); }
+  { const fc = gBarraCliente(); if(fc) frag.appendChild(fc); }
   if(top.length){
     const fila = document.createElement('div');
     fila.className = 'arch-lleva';
@@ -21023,7 +21168,7 @@ function gPonerTipoFiltro(v){
   gTipoFiltro = v || null;
   try{ if(gTipoFiltro) localStorage.setItem('g-tipo', gTipoFiltro); else localStorage.removeItem('g-tipo'); }catch(_){}
 }
-function gFiltroTipo(lista){ gRevisarFiltro(); return gFiltroProceso(gTipoFiltro ? lista.filter(g => gTipoDe(g) === gTipoFiltro) : lista); }
+function gFiltroTipo(lista){ gRevisarFiltro(); return gFiltroCliente(gFiltroProceso(gTipoFiltro ? lista.filter(g => gTipoDe(g) === gTipoFiltro) : lista)); }
 /** Un sello nuevo sale del tipo que se está mirando. */
 function gTipoNuevo(){ gRevisarFiltro(); return gTipoFiltro || gTipoBase().id; }
 
@@ -22351,7 +22496,11 @@ function tElegirSellos(t, alGuardar){
     $si.onclick = () => {
       const ids = [...elegidos];
       const actual = tPorId(t.id);
-      if(actual){ guardarTiempo({...actual, sellos: ids}); actualizar(); if(ids.length) brindis(`Vinculado a ${ids.length} sello${ids.length === 1 ? '' : 's'}`); }
+      if(actual){
+        const rell = pRellenarDesdeTiempo(actual, ids);      // cliente y modelo del sello, si los tenía vacíos
+        guardarTiempo({...actual, sellos: ids}); actualizar();
+        if(ids.length) brindis(`Vinculado a ${ids.length} sello${ids.length === 1 ? '' : 's'}` + (rell ? ' · cliente y modelo rellenados en la ficha' : ''));
+      }
       cerrar(ids);
     };
     d.addEventListener('cancel', e => { e.preventDefault(); cerrar(null); });
@@ -22817,6 +22966,405 @@ function tEditarTarifas(alCerrar){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   CLIENTE, MODELO Y PEDIDOS DE CADA SELLO (30 nov 2026)
+
+   Cada sello puede llevar, además de lo de siempre:
+     · cliente      nombre del cliente (el campo que ya existía, oculto desde el 22 oct)
+     · clienteNum   nº de cliente
+     · modeloNum    nº / código de modelo (el de las hojas de Tiempos: GM13013001L3)
+     · modeloNom    nombre del modelo
+     · pedidos      [{id, cant, ped, fin}]  cantidad, fecha de pedido (AAAA-MM-DD)
+                    y fecha de terminación (null = todavía en producción)
+
+   Todo vive dentro del propio sello (`colores_gramos.datos`): no hace falta SQL.
+   Los pedidos son del sello ENTERO, no de cada variante. Se añaden desde la
+   ficha, nunca desde el editor, para no mezclar datos fijos con el historial:
+   por eso al guardar el editor los pedidos se leen del sello VIVO, no de la copia
+   que se estaba editando (si mientras tanto entró un pedido, no se pierde).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+const P_MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const P_CANT_MAX = 9999999;
+const P_PASO = 50;
+const P_ATAJOS = [100, 250, 500, 1000, 2000];
+const pMiles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const P_ICO_PERSONA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
+const P_ICO_CAJA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>';
+const P_ICO_TIK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const P_ICO_RELOJ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>';
+
+const pTxt = (v, max) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
+const pId = () => 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const pHoy = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+/** ¿Es «AAAA-MM-DD» y un día que existe? (no «2026-02-31») */
+function pIsoOk(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  const [y, m, d] = s.split('-').map(Number);
+  const f = new Date(Date.UTC(y, m - 1, d));
+  return y >= 2000 && y <= 2100 && f.getUTCFullYear() === y && f.getUTCMonth() === m - 1 && f.getUTCDate() === d;
+}
+const pUtc = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+/** Días entre dos fechas. En UTC: el cambio de hora no añade ni quita un día. */
+const pDias = (a, b) => Math.max(0, Math.round((pUtc(b) - pUtc(a)) / 864e5));
+const pFecha = s => pIsoOk(s) ? `${+s.slice(8)} ${P_MESES[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}` : '';
+const pDiasTxt = n => n === 1 ? '1 día' : n + ' días';
+
+/** La lista tal como se guarda: solo pedidos válidos, sin ids repetidos. */
+function pLimpia(l){
+  if(!Array.isArray(l)) return [];
+  const vistos = new Set(), out = [];
+  for(const p of l){
+    if(!p || typeof p !== 'object') continue;
+    const cant = Math.floor(Number(p.cant));
+    if(!(cant >= 1) || cant > P_CANT_MAX || !pIsoOk(p.ped)) continue;
+    let id = pTxt(p.id, 40) || pId();
+    while(vistos.has(id)) id = pId();
+    vistos.add(id);
+    out.push({id, cant, ped: p.ped, fin: pIsoOk(p.fin) && p.fin >= p.ped ? p.fin : null});
+    if(out.length >= 300) break;
+  }
+  return out;
+}
+/** Del más reciente al más antiguo. */
+const pOrden = l => l.slice().sort((a, b) => b.ped.localeCompare(a.ped) || String(b.id).localeCompare(String(a.id)));
+const pPedidos = g => pOrden(pLimpia(g && g.pedidos));
+
+/** El estado que se ve en la tarjeta: lo que está en marcha, o el último terminado. */
+function pEstado(g){
+  const l = pPedidos(g);
+  if(!l.length) return null;
+  const curso = l.filter(p => !p.fin);
+  if(curso.length) return {t: 'curso', cant: curso.reduce((a, p) => a + p.cant, 0)};
+  return {t: 'fin', cant: l[0].cant};
+}
+function pPildora(g){
+  const e = pEstado(g);
+  if(!e) return '';
+  return `<span class="p-pill ${e.t}">${e.t === 'curso' ? '<i></i>En producción' : P_ICO_TIK + 'Terminado'} · ${pMiles(e.cant)}</span>`;
+}
+
+/* ── Lo que se guarda, y cómo se mezcla ─────────────────────────────── */
+
+/** Los campos nuevos de un sello, listos para meter en el objeto que se guarda. */
+function pExtra(g){
+  const o = {};
+  for(const [k, max] of [['clienteNum', 24], ['modeloNum', 40], ['modeloNom', 80]]){
+    const t = pTxt(g[k], max);
+    if(t) o[k] = t;
+  }
+  const vivo = porIdG.get(g.id) || g;          // los pedidos SIEMPRE del sello vivo
+  const ped = pLimpia(vivo.pedidos);
+  if(ped.length) o.pedidos = ped;
+  return o;
+}
+/** Al juntar sellos como variantes: se queda lo primero que haya escrito y se suman los pedidos. */
+function pMezcla(base, otros){
+  const todos = [base, ...otros], o = {};
+  for(const [k, max] of [['cliente', 80], ['clienteNum', 24], ['modeloNum', 40], ['modeloNom', 80]]){
+    const v = todos.map(x => pTxt(x[k], max)).find(Boolean);
+    if(v) o[k] = v;
+  }
+  const ped = pLimpia(todos.flatMap(x => x.pedidos || []));
+  if(ped.length) o.pedidos = ped;
+  return o;
+}
+/** Lo que se busca: cliente, modelo y, si lo hay, «en producción». */
+const pIdentTexto = g => [g.cliente, g.clienteNum, g.modeloNum, g.modeloNom,
+  (pEstado(g) || {}).t === 'curso' ? 'en producción pedido' : ''].filter(Boolean).join(' ');
+
+/** Clientes que ya se han escrito (en sellos y en Tiempos), para sugerirlos y no repetirlos distinto. */
+function pClientes(){
+  const m = new Map();
+  const suma = (nom, num, deSello) => {
+    nom = pTxt(nom, 80);
+    if(!nom) return;
+    const k = norm(nom), x = m.get(k) || {nombre: nom, num: '', n: 0};
+    if(!x.num && num) x.num = pTxt(num, 24);
+    if(deSello) x.n++;
+    m.set(k, x);
+  };
+  for(const g of DATOS.gramos) suma(g.cliente, g.clienteNum, true);
+  for(const t of tLista()) suma(t.cliente, t.numCliente, false);
+  return [...m.values()].sort((a, b) => gCmp(a.nombre, b.nombre));
+}
+
+/** Al vincular un tiempo a un sello: rellena SOLO lo que el sello tenga vacío. */
+function pRellenarDesdeTiempo(t, ids){
+  let n = 0;
+  for(const id of ids || []){
+    const g = porIdG.get(id);
+    if(!g) continue;
+    const c = {};
+    if(!pTxt(g.cliente, 80) && pTxt(t.cliente, 80)) c.cliente = pTxt(t.cliente, 80);
+    if(!pTxt(g.clienteNum, 24) && pTxt(t.numCliente, 24)) c.clienteNum = pTxt(t.numCliente, 24);
+    if(!pTxt(g.modeloNum, 40) && pTxt(t.modelo, 40)) c.modeloNum = pTxt(t.modelo, 40);
+    if(!Object.keys(c).length) continue;
+    if(guardarGramo({...JSON.parse(JSON.stringify(g)), ...c}, {comprobar: true})) n++;
+  }
+  return n;
+}
+
+/* ── La ficha: tarjetas de cliente y modelo ─────────────────────────── */
+
+function pIdentidadHtml(g){
+  const cn = pTxt(g.cliente, 80), cu = pTxt(g.clienteNum, 24), mn = pTxt(g.modeloNom, 80), mu = pTxt(g.modeloNum, 40);
+  if(!puedeEditar && !cn && !cu && !mn && !mu) return '';
+  const vacio = puedeEditar ? 'Sin apuntar · toca Editar' : 'Sin apuntar';
+  const tarj = (cls, ico, tit, nom, num) => `<div class="p-id ${cls}"><span class="g-ceja">${ico}${tit}</span>${
+    nom || num
+      ? (nom ? `<div class="p-id-nom">${esc(nom)}</div>` : '') + (num ? `<span class="p-id-num">Nº <b>${esc(num)}</b></span>` : '')
+      : `<div class="p-id-vacio">${vacio}</div>`}</div>`;
+  return `<div class="p-ids">${tarj('p-cli', P_ICO_PERSONA, 'Cliente', cn, cu)}${tarj('p-mod', P_ICO_CAJA, 'Modelo', mn, mu)}</div>`;
+}
+
+/* ── La ficha: el registro de pedidos ───────────────────────────────── */
+
+function pTarjetaPedido(p, i){
+  const curso = !p.fin;
+  const d = curso ? pDias(p.ped, pHoy()) : pDias(p.ped, p.fin);
+  const ed = puedeEditar;
+  return `<div class="p-pe ${curso ? 'curso' : 'fin'}" style="--i:${i}"${ed ? ` data-p-edit="${esc(p.id)}" role="button" tabindex="0" aria-label="Modificar el pedido de ${pMiles(p.cant)} sellos"` : ''}>
+    <div class="p-pe-fila"><span class="p-cant">${pMiles(p.cant)}<small>sello${p.cant === 1 ? '' : 's'}</small></span>
+      <span class="p-estado ${curso ? 'curso' : 'fin'}">${curso ? 'En producción' : 'Terminado'}</span></div>
+    <div class="p-fechas">
+      <div><span class="g-ceja">Pedido</span><b>${esc(pFecha(p.ped))}</b></div>
+      <div><span class="g-ceja">Terminación</span><b${curso ? ' class="flojo"' : ''}>${curso ? '—' : esc(pFecha(p.fin))}</b></div></div>
+    <div class="p-pie"><span class="p-dur">${curso ? 'Lleva' : 'Tardó'} <b>${pDiasTxt(d)}</b></span>${ed
+      ? (curso ? `<button type="button" class="p-mini ok" data-p-term="${esc(p.id)}">${P_ICO_TIK} Terminar hoy</button>`
+               : `<button type="button" class="p-mini" data-p-rep="${p.cant}">Repetir</button>`) : ''}</div>
+  </div>`;
+}
+function pPedidosHtml(g){
+  const l = pPedidos(g);
+  const tot = l.reduce((a, p) => a + p.cant, 0), enc = l.filter(p => !p.fin).length;
+  return `<section class="p-bloque" aria-label="Pedidos de este sello">
+    <div class="p-cab"><div><span class="g-ceja">Registro</span><h3>Pedidos</h3></div>${
+      puedeEditar ? `<button type="button" class="btn btn-marca p-add" data-p-add>${icono('nuevo')} Añadir</button>` : ''}</div>
+    ${l.length ? `<div class="p-res">
+        <div><span class="g-ceja">Pedidos</span><b>${l.length}</b></div>
+        <div><span class="g-ceja">Sellos</span><b>${pMiles(tot)}</b></div>
+        <div><span class="g-ceja">En marcha</span><b${enc ? ' class="vivo"' : ''}>${enc}</b></div></div>
+      <div class="p-linea">${l.map(pTarjetaPedido).join('')}</div>`
+      : `<p class="p-vacio">Todavía no hay pedidos de este sello.${puedeEditar ? ' Pulsa <b>Añadir</b> cuando entre uno.' : ''}</p>`}
+  </section>`;
+}
+
+/* ── Guardar un cambio de pedidos desde la ficha ────────────────────── */
+
+function pGuardar(raw, cambia){
+  const r = JSON.parse(JSON.stringify(raw));
+  const nueva = pLimpia(cambia(pLimpia(r.pedidos)));
+  if(nueva.length) r.pedidos = nueva; else delete r.pedidos;
+  if(!guardarGramo(r, {comprobar: true})) return false;
+  actualizar();
+  return true;
+}
+function pTerminar(raw, id){
+  const antes = pLimpia(raw.pedidos).find(p => p.id === id);
+  if(!antes || antes.fin) return;
+  const fin = pHoy() >= antes.ped ? pHoy() : antes.ped;
+  if(!pGuardar(raw, l => l.map(p => p.id === id ? {...p, fin} : p))) return;
+  brindisAccion('Pedido terminado · ' + pMiles(antes.cant) + ' sellos', 'Deshacer', () => {
+    const vivo = porIdG.get(raw.id);
+    if(vivo) pGuardar(vivo, l => l.map(p => p.id === id ? {...p, fin: null} : p));
+  });
+}
+
+/** Cuánto robot hace falta, si el sello tiene su tiempo vinculado. Solo orientativo. */
+function pPrevision(gid, cant){
+  const t = tDeSello(gid).find(x => x.totales && x.totales.segEsc);
+  if(!t || !(cant >= 1)) return '';
+  const min = Math.round(cant * t.totales.segEsc / 60);
+  const txt = min < 1 ? 'menos de 1 min' : min >= 60 ? Math.floor(min / 60) + ' h ' + (min % 60) + ' min' : min + ' min';
+  return `Según su tiempo guardado (<b>${esc(String(t.totales.segEsc).replace('.', ','))} s por sello</b>): <b>${pMiles(cant)} sello${cant === 1 ? '' : 's'} ≈ ${txt} de robot</b>. Solo orientativo.`;
+}
+
+/* ── La ventana «Nuevo pedido» / «Modificar pedido» ─────────────────── */
+
+function pDialogo(raw, idEditar, cantInicial){
+  if(!puedeEditar){ brindis(SIN_PERMISO); return; }
+  if(document.getElementById('dlg-pedido')) return;
+  const previo = idEditar ? pLimpia(raw.pedidos).find(p => p.id === idEditar) : null;
+  if(idEditar && !previo){ brindis('Ese pedido ya no existe'); return; }
+  const d = document.createElement('dialog');
+  d.className = 'dlg-tipos dlg-tipos-chico dlg-pedido'; d.id = 'dlg-pedido';
+  d.setAttribute('aria-labelledby', 'pd-titulo');
+  document.body.appendChild(d);
+  let curso = previo ? !previo.fin : true;
+  const cli = pTxt(raw.cliente, 80);
+  const cantIni = previo ? previo.cant : (cantInicial >= 1 ? cantInicial : 500);
+  d.innerHTML = `<div class="hoja">
+    <div class="hoja-cab"><h3 id="pd-titulo">${previo ? 'Modificar pedido' : 'Nuevo pedido'}</h3></div>
+    <div class="hoja-cuerpo">
+      <p class="tg-intro"><b>${esc(raw.nombre)}</b>${cli ? ' · ' + esc(cli) : ''}</p>
+      <div class="campo"><span>Cantidad de sellos</span>
+        <div class="pd-cant"><button type="button" class="btn btn-icono" id="pd-menos" aria-label="Quitar ${P_PASO}">−</button>
+          <input id="pd-cant" inputmode="numeric" autocomplete="off" maxlength="9" value="${cantIni}" aria-label="Cantidad de sellos">
+          <button type="button" class="btn btn-icono" id="pd-mas" aria-label="Añadir ${P_PASO}">+</button></div>
+        <div class="pd-atajos">${P_ATAJOS.map(n => `<button type="button" class="chip" data-at="${n}">${pMiles(n)}</button>`).join('')}</div></div>
+      <div class="pd-dos">
+        <label class="campo"><span>Fecha del pedido</span><input type="date" id="pd-ped" value="${previo ? previo.ped : pHoy()}" min="2000-01-01" max="2100-12-31"></label>
+        <label class="campo"><span>Fecha de terminación</span><input type="date" id="pd-fin" value="${previo && previo.fin ? previo.fin : ''}" min="2000-01-01" max="2100-12-31"></label>
+      </div>
+      <button type="button" role="checkbox" class="tv-fila pd-curso" id="pd-curso" aria-checked="${curso}">
+        <span class="tv-nom"><b>Aún en producción</b><small>Cuando termine, pulsa «Terminar hoy» en el pedido.</small></span><span class="tv-tik">${P_ICO_TIK}</span></button>
+      <p class="pd-dur" id="pd-dur" aria-live="polite"></p>
+      <div class="pd-prev" id="pd-prev" hidden>${P_ICO_RELOJ}<div id="pd-prev-t"></div></div>
+      <p class="tu-error" id="pd-error" role="alert" hidden></p>
+    </div>
+    <div class="hoja-pie">${previo ? '<button class="btn btn-peligro pd-borrar" type="button" id="pd-borrar">Eliminar</button>' : ''}<button class="btn" type="button" data-no>Cancelar</button><button class="btn btn-1" type="button" id="pd-guarda">Guardar pedido</button></div></div>`;
+  const $c = d.querySelector('#pd-cant'), $p = d.querySelector('#pd-ped'), $f = d.querySelector('#pd-fin'),
+        $cu = d.querySelector('#pd-curso'), $dur = d.querySelector('#pd-dur'), $err = d.querySelector('#pd-error');
+  const cantidad = () => { const n = gNumero($c.value, true); return n && Number.isInteger(n) && n >= 1 && n <= P_CANT_MAX ? n : null; };
+  const refresca = () => {
+    $f.disabled = curso;
+    $cu.setAttribute('aria-checked', String(curso));
+    const q = cantidad(), pv = pPrevision(raw.id, q);
+    d.querySelector('#pd-prev').hidden = !pv;
+    d.querySelector('#pd-prev-t').innerHTML = pv;
+    if(pIsoOk($p.value) && curso) $dur.innerHTML = `Lleva <b>${pDiasTxt(pDias($p.value, pHoy()))}</b> en producción.`;
+    else if(pIsoOk($p.value) && pIsoOk($f.value))
+      $dur.innerHTML = $f.value < $p.value ? '<span class="mal">La terminación no puede ser antes del pedido.</span>' : `Tardó <b>${pDiasTxt(pDias($p.value, $f.value))}</b>.`;
+    else $dur.textContent = '';
+    $err.hidden = true;
+  };
+  const sumar = n => { $c.value = String(Math.min(P_CANT_MAX, Math.max(1, (cantidad() || 0) + n))); refresca(); };
+  d.querySelector('#pd-menos').onclick = () => sumar(-P_PASO);
+  d.querySelector('#pd-mas').onclick = () => sumar(P_PASO);
+  for(const b of d.querySelectorAll('[data-at]')) b.onclick = () => { $c.value = b.dataset.at; refresca(); };
+  $cu.onclick = () => { curso = !curso; if(!curso && !$f.value) $f.value = pHoy() >= $p.value ? pHoy() : $p.value; refresca(); };
+  $c.addEventListener('input', refresca); $p.addEventListener('input', refresca); $f.addEventListener('input', refresca);
+  const fallo = (txt, el) => { $err.textContent = txt; $err.hidden = false; el && el.focus(); };
+  d.querySelector('[data-no]').onclick = () => d.close();
+  d.querySelector('#pd-guarda').onclick = () => {
+    const q = cantidad();
+    if(!q) return fallo(`La cantidad tiene que ser un número entero, de 1 a ${pMiles(P_CANT_MAX)}.`, $c);
+    if(!pIsoOk($p.value)) return fallo('Falta la fecha del pedido.', $p);
+    let fin = null;
+    if(!curso){
+      if(!pIsoOk($f.value)) return fallo('Falta la fecha de terminación (o marca «Aún en producción»).', $f);
+      if($f.value < $p.value) return fallo('La terminación no puede ser antes del pedido.', $f);
+      fin = $f.value;
+    }
+    const nuevo = {id: previo ? previo.id : pId(), cant: q, ped: $p.value, fin};
+    const vivo = porIdG.get(raw.id) || raw;
+    if(!pGuardar(vivo, l => previo ? l.map(p => p.id === previo.id ? nuevo : p) : [...l, nuevo])) return;
+    d.close();
+    brindis(previo ? 'Pedido modificado' : 'Pedido guardado');
+  };
+  d.querySelector('#pd-borrar')?.addEventListener('click', async () => {
+    d.close();
+    if(!await pedirEliminar({titulo: 'Eliminar el pedido', boton: 'Eliminar',
+      texto: `Vas a eliminar el pedido de <b>${pMiles(previo.cant)} sellos</b> del ${esc(pFecha(previo.ped))}.`})) return;
+    const vivo = porIdG.get(raw.id);
+    if(vivo && pGuardar(vivo, l => l.filter(p => p.id !== previo.id))) brindis('Pedido eliminado');
+  });
+  d.addEventListener('keydown', e => { if(e.key === 'Escape') e.stopPropagation(); });
+  d.addEventListener('close', () => d.remove());
+  refresca();
+  d.showModal();
+  if(!previo) setTimeout(() => { $c.focus(); $c.select(); }, 60);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-p-add],[data-p-term],[data-p-rep],[data-p-edit]');
+  if(!b || SECCION !== 'gramos') return;
+  const raw = porIdG.get(gramoSel);
+  if(!raw) return;
+  if(!puedeEditar){ brindis(SIN_PERMISO); return; }
+  if(b.hasAttribute('data-p-add')) return pDialogo(raw, null);
+  if(b.dataset.pTerm) return pTerminar(raw, b.dataset.pTerm);
+  if(b.dataset.pRep) return pDialogo(raw, null, +b.dataset.pRep);
+  if(b.dataset.pEdit) return pDialogo(raw, b.dataset.pEdit);
+});
+document.addEventListener('keydown', e => {
+  if((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches || !e.target.matches('.p-pe[data-p-edit]')) return;
+  e.preventDefault(); e.target.click();
+});
+
+/* ── El editor: cliente y modelo ────────────────────────────────────── */
+
+function pEditorHtml(g){
+  return `<div class="p-ed">
+    <span class="g-ceja p-ed-cab">Cliente y modelo</span>
+    <label class="campo"><span>Nombre del cliente <em>(opcional)</em></span>
+      <input id="g-e-cli" value="${esc(g.cliente || '')}" autocomplete="off" maxlength="80" placeholder="Por ejemplo: CREA UNIFORMES"></label>
+    <div class="p-sugs" id="p-sugs" role="listbox" aria-label="Clientes ya escritos" hidden></div>
+    <label class="campo"><span>Nº de cliente <em>(opcional)</em></span>
+      <input id="g-e-clinum" value="${esc(g.clienteNum || '')}" autocomplete="off" inputmode="text" maxlength="24" placeholder="Por ejemplo: 3345"></label>
+    <label class="campo"><span>Nº de modelo <em>(opcional)</em></span>
+      <input id="g-e-modnum" value="${esc(g.modeloNum || '')}" autocomplete="off" maxlength="40" placeholder="Por ejemplo: GM13013001L3"></label>
+    <label class="campo"><span>Nombre del modelo <em>(opcional)</em></span>
+      <input id="g-e-modnom" value="${esc(g.modeloNom || '')}" autocomplete="off" maxlength="80" placeholder="Por ejemplo: Emblema policía portuaria"></label>
+  </div>`;
+}
+function pEditorEnlazar(raiz, g, apuntar){
+  const $cli = raiz.querySelector('#g-e-cli'), $num = raiz.querySelector('#g-e-clinum'), $s = raiz.querySelector('#p-sugs');
+  if(!$cli) return;
+  const campos = [['#g-e-clinum', 'clienteNum'], ['#g-e-modnum', 'modeloNum'], ['#g-e-modnom', 'modeloNom']];
+  for(const [sel, k] of campos) raiz.querySelector(sel).addEventListener('input', e => { g[k] = e.target.value; apuntar(); });
+  const todos = pClientes();
+  const sugerir = () => {
+    const q = norm($cli.value);
+    const l = q ? todos.filter(c => norm(c.nombre).includes(q) && norm(c.nombre) !== q).slice(0, 5) : [];
+    $s.hidden = !l.length;
+    $s.innerHTML = l.map((c, i) => `<button type="button" role="option" class="p-sug" data-i="${i}"><span>${esc(c.nombre)}</span>${c.num ? `<small>Nº ${esc(c.num)}</small>` : ''}</button>`).join('');
+    for(const b of $s.querySelectorAll('[data-i]'))
+      b.onclick = () => {
+        const c = l[+b.dataset.i];
+        $cli.value = c.nombre; g.cliente = c.nombre;
+        if(c.num){ $num.value = c.num; g.clienteNum = c.num; }
+        $s.hidden = true; apuntar(); $num.focus();
+      };
+  };
+  $cli.addEventListener('input', () => { g.cliente = $cli.value; apuntar(); sugerir(); });
+  $cli.addEventListener('focus', sugerir);
+  $cli.addEventListener('blur', () => setTimeout(() => { $s.hidden = true; }, 180));
+}
+
+/* ── El archivador: líneas de la tarjeta y filtro por cliente ───────── */
+
+function pTarjetaLineas(g){
+  const c = pTxt(g.cliente, 80), n = pTxt(g.clienteNum, 24), m = pTxt(g.modeloNum, 40) || pTxt(g.modeloNom, 80), pil = pPildora(g);
+  return (c || n ? `<div class="arch-cli" title="${esc(c)}">${c ? '<span class="arch-cli-n">' + esc(c) + '</span>' : ''}${n ? (c ? ' · ' : '') + 'nº ' + esc(n) : ''}</div>` : '') +
+    (m ? `<div class="arch-mod" title="${esc(m)}">${esc(m)}</div>` : '') +
+    (pil ? `<div class="arch-ped">${pil}</div>` : '');
+}
+
+var gCliFiltro = (function(){ try{ return localStorage.getItem('g-cli') || null; }catch(_){ return null; } })();
+const gTieneCli = (g, k) => !!g.cliente && norm(g.cliente) === k;
+function gPonerFiltroCli(v){
+  gCliFiltro = v || null;
+  try{ if(gCliFiltro) localStorage.setItem('g-cli', gCliFiltro); else localStorage.removeItem('g-cli'); }catch(_){}
+}
+function gFiltroCliente(lista){
+  if(gCliFiltro && !DATOS.gramos.some(g => gTieneCli(g, gCliFiltro))) gPonerFiltroCli(null);   // ya no queda ninguno
+  return gCliFiltro ? lista.filter(g => gTieneCli(g, gCliFiltro)) : lista;
+}
+/** La fila «Cliente». Solo sale si hay dos clientes distintos o más. */
+function gBarraCliente(){
+  const m = new Map();
+  for(const g of DATOS.gramos){
+    const nom = pTxt(g.cliente, 80);
+    if(!nom) continue;
+    const k = norm(nom), x = m.get(k) || {k, nombre: nom, n: 0};
+    x.n++; m.set(k, x);
+  }
+  if(m.size < 2) return null;
+  const l = [...m.values()].sort((a, b) => b.n - a.n || gCmp(a.nombre, b.nombre)).slice(0, 40);
+  const el = document.createElement('div');
+  el.className = 'arch-lleva arch-cliente';
+  el.innerHTML = `<span class="g-ceja">Cliente</span><div class="arch-chips" role="group" aria-label="Filtrar por cliente">${
+    l.map(x => `<button type="button" class="chip arch-chip" data-cli="${esc(x.k)}" aria-pressed="${gCliFiltro === x.k}"><span>${esc(x.nombre)}</span><b class="g-proc-n">${x.n}</b></button>`).join('')}</div>`;
+  for(const b of el.querySelectorAll('[data-cli]'))
+    b.onclick = () => { gPonerFiltroCli(gCliFiltro === b.dataset.cli ? null : b.dataset.cli); actualizar(); };
+  return el;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
    PASAR DE UN SELLO A OTRO (20 nov)
 
    Con un sello abierto, una sola «tira» continua:
@@ -22990,6 +23538,7 @@ window.__app = {
   nLista, nPorId, nLimpia, guardarNota, editarNota, abrirNota, nResumen, nTiempo, nCron, nCronIniciar, nFiltrar,
   gColoresDe, gPasar, gPosicion, gTira, get notaSel(){ return notaSel; },
   tLista, tPorId, tLimpia, guardarTiempo, tDeSello, tiempoLeerHoja, tCalcula, tTarifas, get tiempoSel(){ return tiempoSel; },
+  pLimpia, pPedidos, pEstado, pHoy, pRellenarDesdeTiempo, pClientes,
   get DATOS(){ return DATOS; }, porId, materias, busq, norm, nube, MODO,
   anotar, anotarMateria, empujar, guardar, reconstruir, actualizar, sincronizar,
   verPigmento, pantallaChoques, avisarCopia, mantenerPantalla,

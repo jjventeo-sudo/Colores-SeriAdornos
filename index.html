@@ -5386,6 +5386,17 @@ html[data-estilo="blanda"] body[data-seccion="gramos"] .arch-t{border:0 !importa
 
 
 }
+
+/* ── Variantes: el botón «+ Variante» nunca queda escondido (30 nov) ──
+   Con 4 o más variantes la fila se salía por el lado y el botón quedaba fuera de la vista.
+   · Ordenador: las pastillas pasan a la línea de abajo, se ven todas y «+ Variante» va justo detrás.
+   · Móvil: la fila sigue deslizándose, pero «+ Variante» se queda pegado a la derecha. */
+@media (min-width:861px){
+  .g-vars{flex-wrap:wrap; overflow:visible; row-gap:8px}
+}
+@media (max-width:860px){
+  .g-vars .g-pill-mas{position:sticky; right:0; z-index:1; background:var(--panel); box-shadow:-14px 0 12px -2px var(--panel)}
+}
 /* ═══ ESCRITORIO · Notas igual que Colores y Sellos: tarjetas anchas + cajón (20 nov) ═══
    Juanjo: «quítame el trozo de la derecha, que las notas se vean en toda la
    pantalla como el resto de pestañas». Antes: una columna estrecha de notas a
@@ -14114,7 +14125,7 @@ function pantallaDatos(volver){
     <p class="op-p num">${nFormulas(DATOS.formulas.length)} · ${DATOS.materias_primas.length} materias primas ·
       ${DATOS.grupos_equivalencia.length} grupos de equivalencia${
       HAY_SELLOS ? ` · ${DATOS.sellos.length} sello${DATOS.sellos.length===1?'':'s'}` : ''}</p>
-    <p class="op-p flojo">Versión <b class="num">c6d91d1c</b>. Si acabas de subir una nueva y aquí
+    <p class="op-p flojo">Versión <b class="num">e15d25db</b>. Si acabas de subir una nueva y aquí
       sigue el número de antes, cierra la app y vuelve a abrirla.</p>
     <div class="op-botones">
       <button class="btn" id="op-calibracion">Cómo se calculan los colores</button>

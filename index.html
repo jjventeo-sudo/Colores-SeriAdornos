@@ -6093,7 +6093,7 @@ button.pt-ent:focus-visible{outline:2px solid var(--texto); outline-offset:2px}
 @media (min-width:861px){
   body[data-seccion="pedidos"] .pt-kpis{max-width:760px}
   body[data-seccion="pedidos"] .pt-grupo{padding:20px 4px 4px}
-  body[data-seccion="pedidos"] .lista > .fila-pedido{min-height:0}
+  body[data-seccion="pedidos"] .lista > .fila-pedido{height:max-content; min-height:0; align-self:start}   /* la rejilla no contaba el alto del contenido y el siguiente grupo tapaba la tarjeta */
   body[data-seccion="pedidos"] .t-cab{gap:18px}
   body[data-seccion="pedidos"] .t-hero{width:96px} body[data-seccion="pedidos"] .t-hero .arch-foto{width:96px; height:96px}
 }
@@ -14114,7 +14114,7 @@ function pantallaDatos(volver){
     <p class="op-p num">${nFormulas(DATOS.formulas.length)} · ${DATOS.materias_primas.length} materias primas ·
       ${DATOS.grupos_equivalencia.length} grupos de equivalencia${
       HAY_SELLOS ? ` · ${DATOS.sellos.length} sello${DATOS.sellos.length===1?'':'s'}` : ''}</p>
-    <p class="op-p flojo">Versión <b class="num">bbd774fc</b>. Si acabas de subir una nueva y aquí
+    <p class="op-p flojo">Versión <b class="num">c6d91d1c</b>. Si acabas de subir una nueva y aquí
       sigue el número de antes, cierra la app y vuelve a abrirla.</p>
     <div class="op-botones">
       <button class="btn" id="op-calibracion">Cómo se calculan los colores</button>
